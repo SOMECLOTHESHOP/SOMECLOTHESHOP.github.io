@@ -42,20 +42,29 @@
     .filter { border: 1px solid var(--line); background: transparent; padding: 9px 14px; border-radius: 30px; font-size: 12px; }
     .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .product { min-width: 0; }
+    .product { min-width: 0; display: flex; flex-direction: column; }
     .product-art { height: 270px; border-radius: 6px; background: var(--soft); display: grid; place-items: center; position: relative; overflow: hidden; }
     .product-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .product-art .shape { width: 104px; height: 145px; border-radius: 22px 22px 12px 12px; background: var(--tone, #c9c4b8); position: relative; box-shadow: 14px 12px 0 rgba(0,0,0,.045); }
     .product-art .shape:before { content:""; position:absolute; width: 45px; height: 30px; border: 7px solid var(--tone, #c9c4b8); border-bottom: 0; border-radius: 24px 24px 0 0; top: -18px; left: 29px; }
     .product-art .shape:after { content:""; position:absolute; width: 1px; height: 100%; background: rgba(0,0,0,.12); left: 50%; }
-    .tag { position: absolute; top: 12px; left: 12px; background: white; padding: 7px 9px; font-size: 9px; letter-spacing: 1px; font-weight: 800; z-index: 1; }
-    .product-info { padding: 13px 2px 0; }
+    .tag { position: absolute; top: 12px; left: 12px; background: white; padding: 7px 9px; font-size: 9px; letter-spacing: 1px; font-weight: 800; z-index: 2; border-radius: 2px; }
+    .photo-thumbs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .thumb-btn { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); }
+    .thumb-btn.active { border-color: var(--ink); border-width: 2px; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-info { padding: 11px 2px 0; display: flex; flex-direction: column; flex: 1; }
     .product-line { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
-    .product h3 { font-size: 14px; margin: 0 0 6px; }
+    .product h3 { font-size: 14px; margin: 0 0 4px; line-height: 1.3; }
     .price { font-weight: 800; font-size: 14px; white-space: nowrap; }
     .category { font-size: 11px; color: var(--muted); }
-    .add { width: 100%; margin-top: 13px; border: 1px solid var(--ink); background: transparent; border-radius: 3px; padding: 11px; font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .2s; }
-    .add:hover { background: var(--ink); color: white; }
+    .sizes-label { font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin-top: 10px; display: block; }
+    .size-list { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .size-btn { border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 4px; padding: 5px 7px; font-size: 11px; font-weight: 700; min-width: 34px; }
+    .size-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .add { width: 100%; margin-top: auto; padding-top: 13px; background: none; border: 0; }
+    .add-inner { width: 100%; border: 1px solid var(--ink); background: transparent; border-radius: 3px; padding: 11px; font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .2s; display: block; }
+    .add:hover .add-inner { background: var(--ink); color: white; }
     .empty { grid-column: 1/-1; text-align: center; padding: 55px 10px; color: var(--muted); border: 1px dashed var(--line); }
     footer { border-top: 1px solid var(--line); padding: 30px 24px; text-align:center; color:var(--muted); font-size:11px; letter-spacing:1px; }
     .cart-note { position:fixed; bottom:18px; right:18px; background:var(--ink); color:white; padding:13px 18px; border-radius:30px; font-size:12px; box-shadow:0 8px 25px #0002; display:none; z-index:8; }
@@ -175,14 +184,46 @@
     };
 
     // =========================================================
-    // PRODUCTOS (Cuando metas artículos, pon id, name, category, price, tone, tag e img opcional)
+    // PRODUCTOS (Sube tus fotos a la carpeta img/ en GitHub)
     // =========================================================
-    const products = [];
+    const products = [
+      {
+        id: 1,
+        name: "Travis Scott Low White Fire Pink",
+        category: "Nike",
+        price: 75,
+        tag: "NIKE",
+        tone: "#f5f5f5",
+        sizes: ["36", "36.5", "37", "37.5", "38", "38.5", "39", "39.5", "40", "40.5", "41", "41.5", "42", "42.5", "43", "43.5", "44", "44.5", "45", "45.5", "46", "46.5", "47", "47.5"],
+        images: [
+          "img/travis-low-white-fire-pink-1.jpg",
+          "img/travis-low-white-fire-pink-2.jpg",
+          "img/travis-low-white-fire-pink-3.jpg"
+        ]
+      },
+      {
+        id: 2,
+        name: "Jordan 4 Retro Black Metallic",
+        category: "Jordan",
+        price: 65,
+        tag: "JORDAN",
+        tone: "#222222",
+        sizes: ["40", "41", "42", "43", "44", "45", "46", "47"],
+        images: [
+          "img/jordan-4-black-metallic-1.jpg",
+          "img/jordan-4-black-metallic-2.jpg",
+          "img/jordan-4-black-metallic-3.jpg",
+          "img/jordan-4-black-metallic-4.jpg"
+        ]
+      }
+    ];
 
     let cart = JSON.parse(localStorage.getItem("some_clothes_cart") || "[]");
     let activeFilter = "Todos";
     let step = 1; // 1 = Bolsa, 2 = Envío, 3 = Pago, 4 = Resumen final
     let payMethod = "PayPal";
+    let selectedSizeByProduct = {};
+    let selectedPhotoByProduct = {};
     let shipping = {
       nombre: "",
       pais: "España",
@@ -193,6 +234,11 @@
       telefono: ""
     };
 
+    products.forEach(p => {
+      if (p.sizes && p.sizes.length) selectedSizeByProduct[p.id] = p.sizes[0];
+      selectedPhotoByProduct[p.id] = 0;
+    });
+
     const money = n => Number(n).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
     const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -201,18 +247,62 @@
       document.getElementById("cartCount").textContent = cart.reduce((a,b)=>a+b.qty,0);
     }
 
+    function setProductPhoto(id, idx){
+      selectedPhotoByProduct[id] = idx;
+      render();
+    }
+
+    function setProductSize(id, size){
+      selectedSizeByProduct[id] = size;
+      render();
+    }
+
     function render(){
       const shown = products.filter(p=>activeFilter==="Todos" || p.category===activeFilter);
       document.getElementById("productCount").textContent = products.length+" PRODUCTOS";
-      document.getElementById("productGrid").innerHTML = shown.length ? shown.map(p=>`
+      document.getElementById("productGrid").innerHTML = shown.length ? shown.map(p=>{
+        const imgs = Array.isArray(p.images) ? p.images : (p.img ? [p.img] : []);
+        const photoIdx = selectedPhotoByProduct[p.id] || 0;
+        const currentImg = imgs[photoIdx] || "";
+        const chosenSize = selectedSizeByProduct[p.id] || (p.sizes && p.sizes[0]) || "";
+
+        return `
         <article class="product">
           <div class="product-art" style="--tone:${p.tone || '#c9c4b8'}">
             ${p.tag?`<span class="tag">${escapeHTML(p.tag)}</span>`:""}
-            ${p.img?`<img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.name)}">`:`<div class="shape"></div>`}
+            ${currentImg
+              ? `<img src="${escapeHTML(currentImg)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="shape" style="display:none;"></div>`
+              : `<div class="shape"></div>`
+            }
           </div>
-          <div class="product-info"><div class="product-line"><div><h3>${escapeHTML(p.name)}</h3><span class="category">${escapeHTML(p.category)}</span></div><span class="price">${money(p.price)}</span></div>
-          <button class="add" onclick="addToCart(${p.id})">AÑADIR A LA BOLSA +</button></div>
-        </article>`).join("") : '<div class="empty">Todavía no hay productos en esta selección.</div>';
+          ${imgs.length > 1 ? `
+            <div class="photo-thumbs">
+              ${imgs.map((src, idx) => `
+                <button type="button" class="thumb-btn ${idx === photoIdx ? 'active' : ''}" onclick="setProductPhoto(${p.id}, ${idx})" aria-label="Foto ${idx + 1} de ${escapeHTML(p.name)}">
+                  <img src="${escapeHTML(src)}" alt="${escapeHTML(p.name)} vista ${idx + 1}" onerror="this.parentElement.style.display='none';">
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+          <div class="product-info">
+            <div class="product-line">
+              <div><h3>${escapeHTML(p.name)}</h3><span class="category">${escapeHTML(p.category)}</span></div>
+              <span class="price">${money(p.price)}</span>
+            </div>
+            ${Array.isArray(p.sizes) && p.sizes.length ? `
+              <span class="sizes-label">Talla (EU): ${escapeHTML(chosenSize)}</span>
+              <div class="size-list">
+                ${p.sizes.map(sz => `
+                  <button type="button" class="size-btn ${sz === chosenSize ? 'active' : ''}" onclick="setProductSize(${p.id}, '${escapeHTML(sz)}')">${escapeHTML(sz)}</button>
+                `).join("")}
+              </div>
+            ` : ""}
+            <button type="button" class="add" onclick="addToCart(${p.id})">
+              <span class="add-inner">AÑADIR A LA BOLSA +</span>
+            </button>
+          </div>
+        </article>`;
+      }).join("") : '<div class="empty">Todavía no hay productos en esta selección.</div>';
       document.getElementById("cartCount").textContent = cart.reduce((a,b)=>a+b.qty,0);
     }
 
@@ -223,12 +313,13 @@
 
     function addToCart(id){
       const p=products.find(x=>x.id===id);if(!p)return;
-      const item=cart.find(x=>x.id===id);
+      const size = selectedSizeByProduct[id] || (p.sizes && p.sizes[0]) || "";
+      const item=cart.find(x=>x.id===id && x.size===size);
       if(item) item.qty++;
-      else cart.push({id:p.id,name:p.name,category:p.category,price:p.price,qty:1});
+      else cart.push({id:p.id,name:p.name,category:p.category,price:p.price,size:size,qty:1});
       saveCart();
       const note=document.getElementById("cartNote");
-      note.textContent=p.name+" añadido · "+cart.reduce((a,b)=>a+b.qty,0)+" en la bolsa";
+      note.textContent=p.name+(size?" (Talla "+size+")":"")+" añadido · "+cart.reduce((a,b)=>a+b.qty,0)+" en la bolsa";
       note.style.display="block";
       setTimeout(()=>note.style.display="none",2200);
     }
@@ -276,7 +367,7 @@
           <div class="bag-row">
             <div>
               <div class="bag-row-title">${escapeHTML(p.name)}</div>
-              <div class="bag-row-sub">${escapeHTML(p.category || "")} · ${money(p.price)}</div>
+              <div class="bag-row-sub">${escapeHTML(p.category || "")}${p.size ? " · Talla " + escapeHTML(p.size) : ""} · ${money(p.price)}</div>
             </div>
             <div class="qty-box">
               <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
@@ -369,7 +460,7 @@
       // PASO 4: RESUMEN Y ENVÍO DE PEDIDO
       if(step === 4){
         title.textContent = "PEDIDO REGISTRADO";
-        const itemsText = cart.map(p=>`${p.qty} × ${p.name} — ${money(p.price*p.qty)}`).join("<br>");
+        const itemsText = cart.map(p=>`${p.qty} × ${p.name}${p.size?" (Talla "+p.size+")":""} — ${money(p.price*p.qty)}`).join("<br>");
         body.innerHTML = `
           <div class="summary-card">
             <strong style="font-size:14px;">¡Gracias, ${escapeHTML(shipping.nombre)}!</strong><br>
@@ -439,7 +530,7 @@
 
     function sendWhatsApp(){
       const total = cart.reduce((s,p)=>s+p.price*p.qty,0);
-      const list = cart.map(p=>`• ${p.qty} × ${p.name} — ${money(p.price*p.qty)}`).join("\n");
+      const list = cart.map(p=>`• ${p.qty} × ${p.name}${p.size?" (Talla "+p.size+")":""} — ${money(p.price*p.qty)}`).join("\n");
       const text =
         `PEDIDO SOME CLOTHES\n\n` +
         `${list}\n\n` +
