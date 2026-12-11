@@ -13,6 +13,8 @@
       --accent: #d9ff55;
       --line: #e8e6df;
       --soft: #f0eee7;
+      --error: #c62828;
+      --error-bg: #fff5f5;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
@@ -91,12 +93,17 @@
     .btn-main:hover { opacity: .9; }
     .btn-back { width: 100%; border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 10px; border-radius: 30px; font-size: 11px; font-weight: 700; }
 
-    /* FORMULARIO ENVÍO Y MÉTODOS DE PAGO */
+    /* FORMULARIO ENVÍO Y RESTRICCIONES */
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
-    .field input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; }
+    .field label { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .field input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; transition: border-color .15s, background-color .15s; }
     .field input:focus { outline: none; border-color: var(--ink); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field.has-error label { color: var(--error); }
+    .field.has-error input { border: 1.5px solid var(--error); background: var(--error-bg); color: var(--error); }
+    .field.has-error input:focus { border-color: var(--error); }
+    .error-bang { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--error); color: var(--white); font-size: 11px; font-weight: 900; flex-shrink: 0; }
+    .error-text { font-size: 11px; font-weight: 700; color: var(--error); line-height: 1.35; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
     .pay-option { border: 1px solid var(--line); background: var(--white); border-radius: 6px; padding: 13px; cursor: pointer; transition: .15s; }
     .pay-option.active { border-color: var(--ink); background: var(--soft); }
     .pay-option-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
@@ -106,7 +113,7 @@
     .summary-card { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 14px; font-size: 12px; line-height: 1.6; }
 
     @media(max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); } .hero { grid-template-columns:1fr .8fr; } }
-    @media(max-width:620px) { .nav { padding:15px 17px; } .logo { font-size:19px; } .nav-link { display:none; } .hero { grid-template-columns:1fr; padding-top:48px; } .hero-art { min-height:220px; } h1 { letter-spacing:-3px; } main { padding-left:17px; padding-right:17px; } .grid { gap:12px; } .product-art { height:210px; } .section-top { align-items:start; flex-direction:column; } }
+    @media(max-width:620px) { .nav { padding:15px 17px; } .logo { font-size:19px; } .nav-link { display:none; } .hero { grid-template-columns:1fr; padding-top:48px; } .hero-art { min-height:220px; } h1 { letter-spacing:-3px; } main { padding-left:17px; padding-right:17px; } .grid { gap:12px; } .product-art { height:210px; } .section-top { align-items:start; flex-direction:column; } .field-row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -231,6 +238,7 @@
       cp: "",
       telefono: ""
     };
+    let fieldErrors = {};
 
     products.forEach(p => {
       if (p.sizes && p.sizes.length) selectedSizeByProduct[p.id] = p.sizes[0];
@@ -331,6 +339,7 @@
 
     function showCart(){
       step = 1;
+      fieldErrors = {};
       document.getElementById("drawerOverlay").classList.add("open");
       document.getElementById("cartDrawer").classList.add("open");
       renderDrawer();
@@ -339,6 +348,83 @@
     function closeCart(){
       document.getElementById("drawerOverlay").classList.remove("open");
       document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function renderShippingField(key, labelText, inputId, inputType, value, placeholder, extraAttrs = ""){
+      const err = fieldErrors[key] || "";
+      return `
+        <div class="field ${err ? 'has-error' : ''}" id="field-${key}">
+          <label for="${inputId}">
+            <span>${labelText}</span>
+            ${err ? `<span class="error-bang" title="${escapeHTML(err)}">!</span>` : ""}
+          </label>
+          <input
+            type="${inputType}"
+            id="${inputId}"
+            value="${escapeHTML(value)}"
+            placeholder="${escapeHTML(placeholder)}"
+            ${extraAttrs}
+            oninput="clearShippingError('${key}', this.value)"
+          >
+          ${err ? `<span class="error-text">! ${escapeHTML(err)}</span>` : ""}
+        </div>
+      `;
+    }
+
+    function clearShippingError(key, val){
+      shipping[key] = val;
+      if (!fieldErrors[key]) return;
+      delete fieldErrors[key];
+      const box = document.getElementById("field-" + key);
+      if (!box) return;
+      box.classList.remove("has-error");
+      const bang = box.querySelector(".error-bang");
+      if (bang) bang.remove();
+      const text = box.querySelector(".error-text");
+      if (text) text.remove();
+    }
+
+    function hasValidAddress(addr){
+      const clean = String(addr || "").trim();
+      if (clean.length < 5) return false;
+      return /[a-zA-ZÀ-ÿ]/.test(clean) && /\d/.test(clean);
+    }
+
+    function validateShippingFields(){
+      const errors = {};
+      const nombre = document.getElementById("fNombre").value.trim();
+      const pais = document.getElementById("fPais").value.trim();
+      const ciudad = document.getElementById("fCiudad").value.trim();
+      const direccion = document.getElementById("fDireccion").value.trim();
+      const piso = document.getElementById("fPiso").value.trim();
+      const cp = document.getElementById("fCp").value.trim();
+      const telefono = document.getElementById("fTelefono").value.trim();
+
+      shipping = { nombre, pais, ciudad, direccion, piso, cp, telefono };
+
+      if (nombre.length < 2) {
+        errors.nombre = "Introduce tu nombre y apellidos.";
+      }
+      if (pais.length < 2) {
+        errors.pais = "Indica el país.";
+      }
+      if (ciudad.length < 2) {
+        errors.ciudad = "Indica la ciudad.";
+      }
+      if (!hasValidAddress(direccion)) {
+        errors.direccion = "Introduce una dirección válida (calle y número, mín. 5 caracteres).";
+      }
+      const cpDigits = cp.replace(/\D/g, "");
+      if (!/^\d{5}$/.test(cp) || cpDigits.length < 5) {
+        errors.cp = "El código postal debe tener 5 números.";
+      }
+      const phoneDigits = telefono.replace(/\D/g, "");
+      if (phoneDigits.length < 9) {
+        errors.telefono = "El teléfono debe tener al menos 9 números.";
+      }
+
+      fieldErrors = errors;
+      return Object.keys(errors).length === 0;
     }
 
     function renderDrawer(){
@@ -377,7 +463,7 @@
 
         foot.innerHTML = `
           <div class="total-line"><span>TOTAL</span><span>${money(total)}</span></div>
-          <button class="btn-main" onclick="step=2; renderDrawer()">COMPRAR &rarr;</button>
+          <button class="btn-main" onclick="step=2; fieldErrors={}; renderDrawer()">COMPRAR &rarr;</button>
         `;
       }
 
@@ -385,44 +471,23 @@
       if(step === 2){
         title.textContent = "INFORMACIÓN DE ENVÍO";
         body.innerHTML = `
-          <div class="field">
-            <label>Nombre y apellidos *</label>
-            <input type="text" id="fNombre" value="${escapeHTML(shipping.nombre)}" placeholder="Nombre completo">
-          </div>
+          ${renderShippingField("nombre", "Nombre y apellidos *", "fNombre", "text", shipping.nombre, "Nombre completo")}
           <div class="field-row">
-            <div class="field">
-              <label>País *</label>
-              <input type="text" id="fPais" value="${escapeHTML(shipping.pais)}" placeholder="España">
-            </div>
-            <div class="field">
-              <label>Ciudad *</label>
-              <input type="text" id="fCiudad" value="${escapeHTML(shipping.ciudad)}" placeholder="Madrid">
-            </div>
+            ${renderShippingField("pais", "País *", "fPais", "text", shipping.pais, "España")}
+            ${renderShippingField("ciudad", "Ciudad *", "fCiudad", "text", shipping.ciudad, "Madrid")}
           </div>
-          <div class="field">
-            <label>Dirección (Calle y número) *</label>
-            <input type="text" id="fDireccion" value="${escapeHTML(shipping.direccion)}" placeholder="Calle Gran Vía, 12">
-          </div>
+          ${renderShippingField("direccion", "Dirección (Calle y número) *", "fDireccion", "text", shipping.direccion, "Calle Gran Vía, 12")}
           <div class="field-row">
-            <div class="field">
-              <label>Piso / Puerta</label>
-              <input type="text" id="fPiso" value="${escapeHTML(shipping.piso)}" placeholder="3º B">
-            </div>
-            <div class="field">
-              <label>Código postal *</label>
-              <input type="text" id="fCp" value="${escapeHTML(shipping.cp)}" placeholder="28013">
-            </div>
+            ${renderShippingField("piso", "Piso / Puerta", "fPiso", "text", shipping.piso, "3º B")}
+            ${renderShippingField("cp", "Código postal *", "fCp", "text", shipping.cp, "28013", 'inputmode="numeric" maxlength="5"')}
           </div>
-          <div class="field">
-            <label>Número de teléfono *</label>
-            <input type="tel" id="fTelefono" value="${escapeHTML(shipping.telefono)}" placeholder="600 123 456">
-          </div>
+          ${renderShippingField("telefono", "Número de teléfono *", "fTelefono", "tel", shipping.telefono, "600 123 456", 'inputmode="tel"')}
         `;
 
         foot.innerHTML = `
           <div class="total-line"><span>TOTAL</span><span>${money(total)}</span></div>
           <button class="btn-main" onclick="saveShippingAndNext()">CONTINUAR LA COMPRA &rarr;</button>
-          <button class="btn-back" onclick="step=1; renderDrawer()">&larr; VOLVER A LA BOLSA</button>
+          <button class="btn-back" onclick="step=1; fieldErrors={}; renderDrawer()">&larr; VOLVER A LA BOLSA</button>
         `;
       }
 
@@ -482,16 +547,10 @@
     }
 
     function saveShippingAndNext(){
-      shipping.nombre = document.getElementById("fNombre").value.trim();
-      shipping.pais = document.getElementById("fPais").value.trim();
-      shipping.ciudad = document.getElementById("fCiudad").value.trim();
-      shipping.direccion = document.getElementById("fDireccion").value.trim();
-      shipping.piso = document.getElementById("fPiso").value.trim();
-      shipping.cp = document.getElementById("fCp").value.trim();
-      shipping.telefono = document.getElementById("fTelefono").value.trim();
-
-      if(!shipping.nombre || !shipping.pais || !shipping.ciudad || !shipping.direccion || !shipping.cp || !shipping.telefono){
-        alert("Por favor, rellena todos los campos obligatorios (*).");
+      if(!validateShippingFields()){
+        renderDrawer();
+        const firstInvalid = document.querySelector(".field.has-error input");
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
       step = 3;
