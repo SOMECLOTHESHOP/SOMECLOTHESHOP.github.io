@@ -1,143 +1,753 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOME CLOTHES | Tu estilo, a tu manera</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOME CLOTHES — Streetwear & Basics</title>
   <style>
     :root {
-      --ink: #171717;
-      --muted: #737373;
-      --paper: #faf9f6;
-      --white: #ffffff;
-      --accent: #d9ff55;
-      --line: #e8e6df;
-      --soft: #f0eee7;
+      --bg: #ffffff;
+      --surface: #f6f6f6;
+      --text: #111111;
+      --muted: #6e6e6e;
+      --border: #e5e5e5;
+      --accent: #111111;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
-    button { font: inherit; cursor: pointer; }
-    header { background: rgba(250,249,246,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
-    .nav { max-width: 1180px; margin: auto; padding: 19px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .logo { font-weight: 900; font-size: 23px; letter-spacing: -1.5px; text-decoration: none; color: var(--ink); }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .nav-link { border: 0; background: none; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 10px; }
-    .pill { border: 1px solid var(--ink); border-radius: 30px; padding: 10px 15px; background: transparent; font-size: 12px; font-weight: 700; }
-    .pill.dark { background: var(--ink); color: white; }
-    .hero { max-width: 1180px; margin: auto; padding: 74px 24px 58px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
-    .eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 800; color: #777; text-transform: uppercase; }
-    h1 { font-size: clamp(48px, 7vw, 86px); line-height: .94; letter-spacing: -5px; margin: 18px 0 22px; max-width: 680px; }
-    .hero p { color: var(--muted); line-height: 1.7; max-width: 430px; font-size: 15px; }
-    .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-    .hero-art { min-height: 330px; border-radius: 8px; background: var(--accent); position: relative; overflow: hidden; display: grid; place-items: center; }
-    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(23,23,23,.18); border-radius: 50%; width: 290px; height: 290px; }
-    .hero-art:after { width: 210px; height: 210px; }
-    .hero-stamp { z-index: 1; text-align: center; font-weight: 900; font-size: clamp(38px, 5vw, 62px); letter-spacing: -4px; line-height: .9; transform: rotate(-8deg); }
-    .hero-stamp small { display: block; font-size: 11px; letter-spacing: 3px; margin-top: 15px; }
-    main { max-width: 1180px; margin: auto; padding: 20px 24px 90px; }
-    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 24px 0; }
-    h2 { font-size: 32px; letter-spacing: -1.5px; margin: 0 0 7px; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .filter { border: 1px solid var(--line); background: transparent; padding: 9px 14px; border-radius: 30px; font-size: 12px; }
-    .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .product { min-width: 0; }
-    .product-art { height: 270px; border-radius: 6px; background: var(--soft); display: grid; place-items: center; position: relative; overflow: hidden; }
-    .product-art .shape { width: 104px; height: 145px; border-radius: 22px 22px 12px 12px; background: var(--tone, #c9c4b8); position: relative; box-shadow: 14px 12px 0 rgba(0,0,0,.045); }
-    .product-art .shape:before { content:""; position:absolute; width: 45px; height: 30px; border: 7px solid var(--tone, #c9c4b8); border-bottom: 0; border-radius: 24px 24px 0 0; top: -18px; left: 29px; }
-    .product-art .shape:after { content:""; position:absolute; width: 1px; height: 100%; background: rgba(0,0,0,.12); left: 50%; }
-    .tag { position: absolute; top: 12px; left: 12px; background: white; padding: 7px 9px; font-size: 9px; letter-spacing: 1px; font-weight: 800; }
-    .product-info { padding: 13px 2px 0; }
-    .product-line { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
-    .product h3 { font-size: 14px; margin: 0 0 6px; }
-    .price { font-weight: 800; font-size: 14px; white-space: nowrap; }
-    .category { font-size: 11px; color: var(--muted); }
-    .add { width: 100%; margin-top: 13px; border: 1px solid var(--ink); background: transparent; border-radius: 3px; padding: 11px; font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .2s; }
-    .add:hover { background: var(--ink); color: white; }
-    .empty { grid-column: 1/-1; text-align: center; padding: 55px 10px; color: var(--muted); border: 1px dashed var(--line); }
-    footer { border-top: 1px solid var(--line); padding: 30px 24px; text-align:center; color:var(--muted); font-size:11px; letter-spacing:1px; }
-    .cart-note { position:fixed; bottom:18px; right:18px; background:var(--ink); color:white; padding:13px 18px; border-radius:30px; font-size:12px; box-shadow:0 8px 25px #0002; display:none; z-index:8; }
-    @media(max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); } .hero { grid-template-columns:1fr .8fr; } }
-    @media(max-width:620px) { .nav { padding:15px 17px; } .logo { font-size:19px; } .nav-link { display:none; } .hero { grid-template-columns:1fr; padding-top:48px; } .hero-art { min-height:220px; } h1 { letter-spacing:-3px; } main { padding-left:17px; padding-right:17px; } .grid { gap:12px; } .product-art { height:210px; } .section-top { align-items:start; flex-direction:column; } }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .bag-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .bag-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 48px 24px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 540px;
+    }
+
+    /* FILTROS */
+    .filters {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      padding: 0 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* GRID PRODUCTOS */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .size-pill.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.84rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* DRAWER BOLSA Y CHECKOUT */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 90;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: #fff;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.28s ease;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-item-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .bag-item-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* FORMULARIO DATOS + PAGO */
+    .checkout-section {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkout-section h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-option {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 9px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-option.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .pay-details {
+      background: #fff;
+      border: 1px dashed #bdbdbd;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .copy-btn {
+      margin-top: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      padding: 13px;
+      background: #111111;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .whatsapp-btn:hover {
+      opacity: 0.9;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 24px 0;
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <nav class="nav">
-      <a class="logo" href="#">SOME CLOTHES<span>.</span></a>
-      <div class="nav-right">
-        <button class="nav-link" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">TIENDA</button>
-        <button class="pill dark" onclick="showCart()">BOLSA (<span id="cartCount">0</span>)</button>
-      </div>
-    </nav>
+    <div class="logo">SOME CLOTHES</div>
+    <button class="bag-btn" onclick="toggleDrawer(true)">
+      BOLSA (<span id="bag-count">0</span>)
+    </button>
   </header>
 
   <section class="hero">
-    <div>
-      <div class="eyebrow">Tus desconocidos mas cercanos</div>
-      <h1>VISTE A TU<br>MANERA.</h1>
-      <p>Tus marcas favoritas nunca fueron tan faciles de encontrar</p>
-      <div class="hero-actions">
-        <button class="pill dark" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">DESCUBRIR PRODUCTOS ↘</button>
-      </div>
-    </div>
-    <div class="hero-art"><div class="hero-stamp">LESS<br>NOISE.<br>MORE<br>STYLE.<small>SOME CLOTHES · EST. 2026</small></div></div>
+    <h1>NUEVA COLECCIÓN</h1>
+    <p>Selección urbana y básicos esenciales. Elige tu talla, selecciona método de pago y confirma tu pedido directamente.</p>
   </section>
 
-  <main>
-    <section id="catalogo">
-      <div class="section-top">
-        <div><div class="eyebrow">SELECCIÓN SOME CLOTHES</div><h2>La carta a tu gusto.</h2><p class="sub">Descubre tus próximos favoritos.</p></div>
-        <span class="sub" id="productCount"></span>
-      </div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="Todos">Todos</button>
-        <button class="filter" data-filter="Nike">Nike</button>
-        <button class="filter" data-filter="Jordan">Jordan</button>
-        <button class="filter" data-filter="Adidas">Adidas</button>
-        <button class="filter" data-filter="New Balance">New Balance</button>
-        <button class="filter" data-filter="Puma">Puma</button>
-      </div>
-      <div class="grid" id="productGrid"></div>
-    </section>
-  </main>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">Todo</button>
+    <button class="filter-btn" data-filter="Oversize">Oversize</button>
+    <button class="filter-btn" data-filter="Streetwear">Streetwear</button>
+    <button class="filter-btn" data-filter="Básicos">Básicos</button>
+    <button class="filter-btn" data-filter="Accesorios">Accesorios</button>
+  </div>
 
-  <footer>SOME CLOTHES © 2026 · MENOS ES MÁS.</footer>
-  <div class="cart-note" id="cartNote"></div>
+  <main class="catalog" id="catalog"></main>
+
+  <!-- OVERLAY Y BOLSA LATERAL -->
+  <div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2>Tu Bolsa</h2>
+      <button class="close-btn" onclick="toggleDrawer(false)">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="bag-items"></div>
+
+      <!-- DATOS DE ENVÍO -->
+      <div class="checkout-section" id="checkout-fields" style="display: none;">
+        <h3>1. Datos de envío</h3>
+        <input type="text" id="cust-name" class="field-input" placeholder="Nombre y apellidos *" />
+        <input type="text" id="cust-address" class="field-input" placeholder="Dirección completa (Calle, nº, piso) *" />
+        <input type="text" id="cust-city" class="field-input" placeholder="Código postal y ciudad *" />
+
+        <h3 style="margin-top: 6px;">2. Método de pago</h3>
+        <div class="payment-options">
+          <button type="button" class="pay-option active" id="opt-bizum" onclick="selectPayment('Bizum')">Bizum</button>
+          <button type="button" class="pay-option" id="opt-transfer" onclick="selectPayment('Transferencia')">Transferencia</button>
+        </div>
+
+        <div class="pay-details" id="pay-details"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="bag-total">0,00 €</span>
+      </div>
+      <button class="whatsapp-btn" onclick="sendOrderWhatsApp()">
+        CONFIRMAR PEDIDO POR WHATSAPP
+      </button>
+    </div>
+  </aside>
 
   <script>
-    const products = [];
-    let cart = [];
-    let activeFilter = "Todos";
-    const money = n => Number(n).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
-    function render(){
-      const shown = products.filter(p=>activeFilter==="Todos" || p.category===activeFilter);
-      document.getElementById("productCount").textContent = products.length+" PRODUCTOS";
-      document.getElementById("productGrid").innerHTML = shown.length ? shown.map(p=>`
-        <article class="product">
-          <div class="product-art" style="--tone:${p.tone}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<div class="shape"></div></div>
-          <div class="product-info"><div class="product-line"><div><h3>${escapeHTML(p.name)}</h3><span class="category">${escapeHTML(p.category)}</span></div><span class="price">${money(p.price)}</span></div>
-          <button class="add" onclick="addToCart(${p.id})">AÑADIR A LA BOLSA +</button></div>
-        </article>`).join("") : '<div class="empty">Todavía no hay productos en esta selección.</div>';
-      document.getElementById("cartCount").textContent = cart.reduce((a,b)=>a+b.qty,0);
+    // =========================================================
+    // CONFIGURA AQUÍ TUS DATOS REALES DE CONTACTO Y PAGO
+    // =========================================================
+    const STORE_CONFIG = {
+      whatsappNumber: "34600000000", // Cambia por tu número con 34 delante (sin + ni espacios)
+      bizumPhone: "600 000 000",     // Tu teléfono para recibir Bizum
+      bizumHolder: "Tu Nombre",      // Nombre que aparece al hacer el Bizum
+      bankIban: "ES00 0000 0000 0000 0000 0000", // Tu IBAN para transferencias
+      bankHolder: "Tu Nombre Completo"
+    };
+
+    // =========================================================
+    // CATÁLOGO DE PRODUCTOS (Sustituye image: "" por tus fotos)
+    // =========================================================
+    const products = [
+      {
+        id: 1,
+        name: "Sudadera Heavyweight Washed",
+        category: "Oversize",
+        price: 42.00,
+        sizes: ["S", "M", "L", "XL"],
+        image: "" // Ejemplo: "img/sudadera-washed.jpg"
+      },
+      {
+        id: 2,
+        name: "Pantalón Cargo Parachute",
+        category: "Streetwear",
+        price: 48.00,
+        sizes: ["S", "M", "L", "XL"],
+        image: ""
+      },
+      {
+        id: 3,
+        name: "Camiseta Boxy Fit 280g",
+        category: "Básicos",
+        price: 24.00,
+        sizes: ["S", "M", "L", "XL"],
+        image: ""
+      },
+      {
+        id: 4,
+        name: "Gorra Estructurada Minimal",
+        category: "Accesorios",
+        price: 19.00,
+        sizes: ["Única"],
+        image: ""
+      }
+    ];
+
+    let selectedSizes = {};
+    let bag = JSON.parse(localStorage.getItem("some_clothes_bag") || "[]");
+    let selectedPayment = "Bizum";
+    let currentFilter = "all";
+
+    // Inicializar talla por defecto en cada prenda
+    products.forEach(p => {
+      selectedSizes[p.id] = p.sizes[0];
+    });
+
+    function formatPrice(num) {
+      return num.toFixed(2).replace(".", ",") + " €";
     }
-    function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
-      document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active"); activeFilter=btn.dataset.filter; render();
-    }));
-    function addToCart(id){
-      const p=products.find(x=>x.id===id);if(!p)return;
-      const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
-      render();const note=document.getElementById("cartNote");note.textContent=p.name+" añadido · "+cart.reduce((a,b)=>a+b.qty,0)+" en la bolsa";note.style.display="block";setTimeout(()=>note.style.display="none",2200);
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog");
+      const filtered = currentFilter === "all"
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      container.innerHTML = filtered.map(product => `
+        <article class="card">
+          <div class="card-img-wrap">
+            ${product.image
+              ? `<img src="${product.image}" alt="${product.name}" />`
+              : `<span class="img-placeholder">${product.category}</span>`
+            }
+          </div>
+          <div class="card-meta">
+            <div>
+              <div class="card-category">${product.category}</div>
+              <div class="card-title">${product.name}</div>
+            </div>
+            <div class="card-price">${formatPrice(product.price)}</div>
+          </div>
+          <div class="sizes">
+            ${product.sizes.map(size => `
+              <button
+                type="button"
+                class="size-pill ${selectedSizes[product.id] === size ? "selected" : ""}"
+                onclick="chooseSize(${product.id}, '${size}')"
+              >${size}</button>
+            `).join("")}
+          </div>
+          <button type="button" class="add-btn" onclick="addToBag(${product.id})">
+            Añadir a la bolsa
+          </button>
+        </article>
+      `).join("");
     }
-    function showCart(){
-      if(!cart.length){alert("Tu bolsa está vacía. ¡Descubre la colección!");return;}
-      const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-      alert("TU BOLSA\n\n"+cart.map(p=>p.qty+" × "+p.name+" — "+money(p.price*p.qty)).join("\n")+"\n\nTOTAL: "+money(total)+"\n\nEsta es una demostración: todavía no hay pagos ni pedidos reales configurados.");
+
+    function chooseSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderCatalog();
     }
-    render();
+
+    function addToBag(productId) {
+      const product = products.find(p => p.id === productId);
+      const size = selectedSizes[productId];
+      const existing = bag.find(item => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          size: size,
+          qty: 1
+        });
+      }
+
+      saveAndRenderBag();
+      toggleDrawer(true);
+    }
+
+    function updateQty(index, delta) {
+      bag[index].qty += delta;
+      if (bag[index].qty <= 0) {
+        bag.splice(index, 1);
+      }
+      saveAndRenderBag();
+    }
+
+    function saveAndRenderBag() {
+      localStorage.setItem("some_clothes_bag", JSON.stringify(bag));
+
+      const countEl = document.getElementById("bag-count");
+      const itemsEl = document.getElementById("bag-items");
+      const totalEl = document.getElementById("bag-total");
+      const checkoutFields = document.getElementById("checkout-fields");
+
+      const totalQty = bag.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = bag.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = formatPrice(totalAmount);
+
+      if (bag.length === 0) {
+        itemsEl.innerHTML = `<p class="empty-msg">Tu bolsa está vacía.</p>`;
+        checkoutFields.style.display = "none";
+        return;
+      }
+
+      checkoutFields.style.display = "flex";
+      itemsEl.innerHTML = bag.map((item, idx) => `
+        <div class="bag-item">
+          <div class="bag-item-info">
+            <h4>${item.name}</h4>
+            <span>Talla: ${item.size} · ${formatPrice(item.price)}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      renderPaymentDetails();
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      document.getElementById("opt-bizum").classList.toggle("active", method === "Bizum");
+      document.getElementById("opt-transfer").classList.toggle("active", method === "Transferencia");
+      renderPaymentDetails();
+    }
+
+    function renderPaymentDetails() {
+      const box = document.getElementById("pay-details");
+      if (selectedPayment === "Bizum") {
+        box.innerHTML = `
+          <strong>Pago por Bizum:</strong><br/>
+          Teléfono: <b>${STORE_CONFIG.bizumPhone}</b> (${STORE_CONFIG.bizumHolder})<br/>
+          Concepto: Tu nombre completo<br/>
+          <button type="button" class="copy-btn" onclick="copyText('${STORE_CONFIG.bizumPhone}')">Copiar teléfono</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <strong>Transferencia bancaria:</strong><br/>
+          IBAN: <b>${STORE_CONFIG.bankIban}</b><br/>
+          Titular: ${STORE_CONFIG.bankHolder}<br/>
+          <button type="button" class="copy-btn" onclick="copyText('${STORE_CONFIG.bankIban}')">Copiar IBAN</button>
+        `;
+      }
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert("Copiado: " + text);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("overlay").classList.toggle("open", open);
+    }
+
+    function sendOrderWhatsApp() {
+      if (bag.length === 0) {
+        alert("Añade al menos una prenda a la bolsa.");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const city = document.getElementById("cust-city").value.trim();
+
+      if (!name || !address || !city) {
+        alert("Por favor, rellena tu nombre, dirección y ciudad para el envío.");
+        return;
+      }
+
+      const totalAmount = bag.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const lines = bag.map(item =>
+        `• ${item.qty}x ${item.name} (Talla ${item.size}) — ${formatPrice(item.price * item.qty)}`
+      ).join("\n");
+
+      const message =
+        `Hola, quiero hacer este pedido en *SOME CLOTHES*:\n\n` +
+        `${lines}\n\n` +
+        `*Total:* ${formatPrice(totalAmount)}\n` +
+        `*Método de pago:* ${selectedPayment}\n\n` +
+        `*Datos de envío:*\n` +
+        `Nombre: ${name}\n` +
+        `Dirección: ${address}\n` +
+        `Ciudad/CP: ${city}\n\n` +
+        `Te envío el justificante del pago ahora mismo.`;
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    // Filtros
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    renderCatalog();
+    saveAndRenderBag();
   </script>
 </body>
 </html>
